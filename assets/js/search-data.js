@@ -2,6 +2,14 @@
 const ninja = document.querySelector('ninja-keys');
 
 ninja.data = [{
+        id: "post-blog-2026-multi-agent-coordination-failures",
+        title: "Multi-agent systems fail on coordination, not just capability",
+        description: "Multi-agent LLM systems introduce failure modes that stronger base models alone don't solve. What coordination failures look like — and what to check before adding a second agent.",
+        section: "Posts",
+        handler: () => {
+          window.location.href = "/blog/2026/multi-agent-coordination-failures/";
+        },
+      },{
         id: "post-blog-2026-prompt-caching-in-production",
         title: "Prompt caching in production: where the savings disappear",
         description: "KV cache reuse can cut inference costs and latency substantially on paper. Most production deployments capture a fraction of that gap, and the reason is structural rather than a missing configuration flag.",
@@ -235,8 +243,8 @@ ninja.data = [{
         },
       },{
         id: "post-blog-2025-qdrant-quantization-cuts-rag-latency",
-        title: "How Qdrant's scalar quantization cut our RAG latency by 3x",
-        description: "A deep dive into how we cut RAG retrieval latency by 3x and costs by 65% using Qdrant's scalar quantization and a hybrid storage strategy, without sacrificing search quality.",
+        title: "How Qdrant's scalar quantization cut our RAG latency by 3×",
+        description: "A deep dive into how we cut RAG retrieval latency by 3× and costs by 65% using Qdrant's scalar quantization and a hybrid storage strategy, without sacrificing search quality.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/qdrant-quantization-cuts-rag-latency/";
