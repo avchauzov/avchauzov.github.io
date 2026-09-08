@@ -1,6 +1,6 @@
 ---
-title: "How Qdrant's scalar quantization cut our RAG latency by 3x"
-description: "A deep dive into how we cut RAG retrieval latency by 3x and costs by 65% using Qdrant's scalar quantization and a hybrid storage strategy, without sacrificing search quality."
+title: "How Qdrant's scalar quantization cut our RAG latency by 3×"
+description: "A deep dive into how we cut RAG retrieval latency by 3× and costs by 65% using Qdrant's scalar quantization and a hybrid storage strategy, without sacrificing search quality."
 date: 2025-09-28 00:00:00 +0000
 ---
 
@@ -8,11 +8,11 @@ I was building a RAG system for an internal technical documentation search: API 
 
 ## The bottleneck
 
-Median retrieval latency was **~900ms**. Such high baseline latency made more advanced RAG techniques impractical, like query augmentation or **Hypothetical Document Embeddings (HyDE)**, which require multiple database lookups and would further increase response times. Infrastructure costs were high as well, considering future plans to increase system complexity (and, therefore, costs).
+Median retrieval latency was **~900ms**. Such high baseline latency made more advanced RAG techniques impractical, like query augmentation or **hypothetical document embeddings**, which require multiple database lookups and would further increase response times. Infrastructure costs were high as well, considering future plans to increase system complexity (and, therefore, costs).
 
 ## What I tried first
 
-My first approach was predictable: lower the `hnsw_ef` parameter (i.e., make the **Hierarchical Navigable Small World** algorithm perform search less thoroughly). Median latency dropped **2x**, but the **Recall@10** metric fell from **0.93 to 0.79**. For downstream generation, this was an unacceptable loss in quality, as critical chunks were missing from the context.
+My first approach was predictable: lower the `hnsw_ef` parameter (i.e., make the **Hierarchical Navigable Small World** algorithm perform search less thoroughly). Median latency dropped **2×**, but the **Recall@10** metric fell from **0.93 to 0.79**. For downstream generation, this was an unacceptable loss in quality, as critical chunks were missing from the context.
 
 The second idea was to reduce vector dimensionality. Some large embedding models natively support this via the `dimensions` parameter. However, we had plans to experiment with other models and implement multi-model approaches, so we needed an **infrastructure-level solution**.
 
@@ -40,7 +40,7 @@ search_params = {
     "hnsw_ef": 128,  # Back to the original value
     "quantization": {
         "rescore": True,  # Enable rescoring to preserve accuracy
-        "oversampling": 2.0  # Fetch 2x more candidates to compensate for quantization errors
+        "oversampling": 2.0  # Fetch 2× more candidates to compensate for quantization errors
     }
 }
 ```
@@ -55,8 +55,8 @@ The quantized vectors sit in RAM, enabling a quick preliminary search. At this s
 
 ## The results
 
-- **Median Latency**: 900ms → 300ms (3x ↓)
-- **RAM usage**: 26GB → 7GB (3.7x ↓)
+- **Median Latency**: 900ms → 300ms (3× ↓)
+- **RAM usage**: 26GB → 7GB (3.7× ↓)
 - **Monthly Costs ($)**: ~750 → ~260 (65% ↓)
 - **Recall@10**: 0.93 → 0.91 (minor decline)
 

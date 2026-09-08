@@ -28,27 +28,27 @@ Hidden assumptions that cosine makes:
 
 ### Anisotropy problem
 
-**What you observe**: All similarity scores compressed into narrow range like `0.92–0.98`. Documents that are clearly irrelevant have scores almost identical to relevant ones.
+All similarity scores compress into a narrow range like `0.92–0.98`. Documents that are clearly irrelevant have scores almost identical to relevant ones.
 
-**Root cause**: Representation collapse. In transformer-based embedding models, embeddings tend to occupy a narrow cone in high-dimensional space. When everything points roughly the same direction, cosine loses discriminative power. Ranking becomes sensitive to floating-point noise. Small changes in query formulation can dramatically change top-k results because the margin between relevant and irrelevant is tiny.
+The cause is representation collapse. In transformer-based embedding models, embeddings tend to occupy a narrow cone in high-dimensional space. When everything points roughly the same direction, cosine loses discriminative power. Ranking becomes sensitive to floating-point noise. Small changes in query formulation can dramatically change top-k results because the margin between relevant and irrelevant is tiny.
 
 ### Frequency bias
 
-**What you observe**: Documents with common vocabulary consistently rank lower than documents with rare words, even when semantically they should be closer.
+Documents with common vocabulary consistently rank lower than documents with rare words, even when semantically they should be closer.
 
-**Root cause**: High-frequency tokens occupy constrained angular regions of embedding space. Cosine similarity between tokens in these crowded regions is artificially inflated, regardless of semantic relatedness.
+High-frequency tokens occupy constrained angular regions of embedding space. Cosine similarity between tokens in these crowded regions is artificially inflated, regardless of semantic relatedness.
 
 ### Noise amplification
 
-**What you observe**: Empty strings, garbage inputs, or **Out-of-Distribution (OOD)** samples appear in top results with surprisingly high scores.
+Empty strings, garbage inputs, or **Out-of-Distribution (OOD)** samples appear in top results with surprisingly high scores.
 
-**Root cause**: Model encodes uncertainty through low vector norm. Cosine normalization (dividing by norm) stretches these "uncertain" vectors to unit length, making them indistinguishable from confident predictions. If you accidentally index garbage, it will match everything.
+The model encodes uncertainty through low vector norm. Cosine normalization (dividing by norm) stretches these "uncertain" vectors to unit length, making them indistinguishable from confident predictions. If you accidentally index garbage, it will match everything.
 
 ### Confidence signal loss
 
-**What you observe**: In recommendations, niche items with perfect angle match crowd out popular items that a user would actually prefer.
+In recommendations, niche items with perfect angle match crowd out popular items that a user would actually prefer.
 
-**Root cause**: In **Matrix Factorization (MF)** and collaborative filtering, vector norm encodes meaningful signal — popularity for items, activity level for users. Cosine destroys this information. Research showed that using cosine on MF embeddings can produce mathematically arbitrary results because regularization creates scaling freedom that dot product ignores but cosine does not.
+In **Matrix Factorization (MF)** and collaborative filtering, vector norm encodes meaningful signal — popularity for items, activity level for users. Cosine destroys this information. Research showed that using cosine on MF embeddings can produce mathematically arbitrary results because regularization creates scaling freedom that dot product ignores but cosine does not.
 
 ## Dot product: when it outperforms cosine
 
@@ -72,7 +72,7 @@ Risks to consider:
 - Without normalization, long documents dominate results regardless of relevance
 - Unbounded output makes threshold selection difficult
 
-**Important note**: If vectors are already normalized (`||v||=1`), dot product and cosine produce identical ranking. In this case, choosing dot product is purely computational optimization.
+If vectors are already normalized (`||v||=1`), dot product and cosine produce identical ranking. In this case, choosing dot product is purely computational optimization.
 
 ## Euclidean distance: correct but demanding
 
@@ -95,7 +95,7 @@ Why it is rarely used directly for retrieval:
 L1 (Manhattan) distance treats space as axis-aligned. Where it has legitimate use:
 
 - Sparse vectors (BM25-style representations)
-- Binary embeddings (where L1 reduces to Hamming distance) — used in production for first-stage retrieval with 32x memory savings
+- Binary embeddings (where L1 reduces to Hamming distance) — used in production for first-stage retrieval with 32× memory savings
 - Tabular data with interpretable per-feature meaning
 - Histogram comparison in computer vision
 

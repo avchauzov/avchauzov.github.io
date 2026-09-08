@@ -19,7 +19,7 @@ Structured output failure typically results from the model hallucinating or inco
 This **semantic hallucination** creates significant operational costs:
 
 - **Hallucination Rate**: Structured outputs exhibit a **20–30%** hallucination rate without semantic validation
-- **Cost Impact**: Failed extractions require **3x retries**, adding cost and latency
+- **Cost Impact**: Failed extractions require **3× retries**, adding cost and latency
 
 Critical point: while **Constrained Decoding** guarantees the **format** at generation time, only **Pydantic** validation can effectively detect and handle semantic or business logic errors **post-generation**.
 
@@ -67,7 +67,7 @@ For tasks requiring complex reasoning (e.g., multi-step logic), forcing structur
 | :---------------- | :---------------------------- | :--------------------------------- |
 | **Task Accuracy** | **0%** degradation            | Accuracy is preserved.             |
 | **F1 Score**      | ↑ **10–15%** on complex tasks | Improved extraction quality.       |
-| **Latency/Cost**  | ↑ **150ms** / **1.5x** cost   | Requires two sequential API calls. |
+| **Latency/Cost**  | ↑ **150ms** / **1.5×** cost   | Requires two sequential API calls. |
 
 ---
 
@@ -79,7 +79,7 @@ These generation approaches require careful token management to control costs.
 
 ### Input optimization: schema verbosity reduction
 
-Passing the full **JSON Schema** in the prompt generates up to **4x** more input tokens than necessary. By converting the full schema to compact, human-readable **Type-Definitions** (e.g., `name: string`, `tags: string[]`), you achieve substantial cost savings — reducing the cost of schema transmission by up to **76%** per request.
+Passing the full **JSON Schema** in the prompt generates up to **4×** more input tokens than necessary. By converting the full schema to compact, human-readable **Type-Definitions** (e.g., `name: string`, `tags: string[]`), you achieve substantial cost savings — reducing the cost of schema transmission by up to **76%** per request.
 
 ### Output optimization: minified JSON payloads
 

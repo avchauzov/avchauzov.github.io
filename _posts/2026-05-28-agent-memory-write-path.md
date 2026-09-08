@@ -28,7 +28,7 @@ Four problems compound independently. Solving only one leaves the others intact.
 
 **Append-only semantics** — Mem0's v2 architecture stored both "I use React" and "I use Vue" as independent `ADD` events when the user's stack changed, relying on search ranking to surface current truth. This works until the store is large enough that ranking becomes unreliable. The minimum viable write decision requires four explicit operations: ADD (no relevant memory exists), UPDATE (new information supersedes old), DELETE (fact explicitly revoked), NOOP (already accurately represented).
 
-**No eviction policy** — Without garbage collection, stores explode. RankSquire audited a production system with 3.2 million memory entries and found **97.8%** low-utility. Storage costs had spiked **300%**. Scaling from 50k to 200k entities without graph resolution caused a **14x** increase in retrieval latency — from **52ms** to **728ms** at p95. The bottleneck was not the retrieval algorithm.
+**No eviction policy** — Without garbage collection, stores explode. RankSquire audited a production system with 3.2 million memory entries and found **97.8%** low-utility. Storage costs had spiked **300%**. Scaling from 50k to 200k entities without graph resolution caused a **14×** increase in retrieval latency — from **52ms** to **728ms** at p95. The bottleneck was not the retrieval algorithm.
 
 ## When to write
 

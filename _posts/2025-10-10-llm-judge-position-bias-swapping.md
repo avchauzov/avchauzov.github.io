@@ -51,7 +51,7 @@ Position swapping delivered substantial improvements:
 - **Observed Position Bias Rate**: Reduced from 68% to 51% (demonstrating near-random positional choice)
 - **Tie Rate**: Increased from 8% to 19% (providing a more accurate reflection of comparison ambiguity)
 
-The primary operational constraint is the **2x increase in API calls** per comparative judgment. For most use cases, this increased cost is justified by the resulting improvement in signal fidelity and reliability.
+The primary operational constraint is the **2× increase in API calls** per comparative judgment. For most use cases, this increased cost is justified by the resulting improvement in signal fidelity and reliability.
 
 ## Alternative: prompt-based mitigation
 

@@ -30,7 +30,7 @@ Real-world benchmarks (Banking77, CLINC150) show the trade-offs:
 
 ---
 
-The accuracy gap is 1–3%. The latency gap is 5–15x. For most production cases, this trade-off favors embeddings.
+The accuracy gap is 1–3%. The latency gap is 5–15×. For most production cases, this trade-off favors embeddings.
 
 The core limitation: frozen encoder cannot adapt to domain-specific vocabulary. If terminology differs significantly from pretraining corpus, semantically different intents may map to similar regions in embedding space.
 
@@ -48,7 +48,7 @@ Practical approaches to reduction:
 | ------------------- | ------------------------------ | ---------------------------- |
 | PCA post-processing | Reduce 768→256 on your dataset | <1% (often)                  |
 | Matryoshka models   | Truncate vector at inference   | Depends on cutoff            |
-| Binary quantization | 1 bit per dimension            | 2–5%, but 32x memory savings |
+| Binary quantization | 1 bit per dimension            | 2–5%, but 32× memory savings |
 
 ---
 
@@ -186,7 +186,7 @@ Fine-tuning adapts embedding space itself — attention weights learn domain-spe
 For chatbot latency (<100ms end-to-end):
 
 - Use small compact encoder (distilled transformer variants)
-- Export to ONNX, apply INT8 quantization — gives 2–5x speedup
+- Export to ONNX, apply INT8 quantization — gives 2–5× speedup
 - Add semantic cache for frequent queries — hash lookup is faster than any model
 
 ## Summary

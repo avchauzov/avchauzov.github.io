@@ -74,7 +74,7 @@ The following cases illustrate how the patterns above translate into concrete ar
 
 **Approach**: Replaced static schema injection with a meta-tool design. The agent issues keyword queries against an internal tool registry; only matched schemas are injected into the active context window.
 
-**Outcome**: **70%** reduction in customer issue triage time; **3x** faster time-to-insight for internal data queries.
+**Outcome**: **70%** reduction in customer issue triage time; **3×** faster time-to-insight for internal data queries.
 
 ### Dropbox Dash — retrieval API consolidation
 

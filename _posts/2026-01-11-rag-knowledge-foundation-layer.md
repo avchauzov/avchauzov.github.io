@@ -63,7 +63,7 @@ The losses are also real:
 
 **Index degradation at scale** is non-linear and frequently misdiagnosed. HNSW indexes suffer local minima traps as the corpus grows: results with high similarity scores (0.85+) that are topically irrelevant start appearing in top-k, and long-tail queries degrade in recall first.
 
-In controlled testing, scaling from 10k to 200k vectors caused search latency to spike **12.3x** — from 90ms to 1,129ms — just to maintain recall. Increasing `ef_search` to recover recall doubles latency with each step, eventually defeating the purpose of approximate search entirely. The correct fix is scheduled full index rebuilds at defined corpus size thresholds (`1M`, `5M`, `10M` vectors) with recalculated graph parameters — not incremental appending to the same index.
+In controlled testing, scaling from 10k to 200k vectors caused search latency to spike **12.3×** — from 90ms to 1,129ms — just to maintain recall. Increasing `ef_search` to recover recall doubles latency with each step, eventually defeating the purpose of approximate search entirely. The correct fix is scheduled full index rebuilds at defined corpus size thresholds (`1M`, `5M`, `10M` vectors) with recalculated graph parameters — not incremental appending to the same index.
 
 **Tracing requires persistent identifiers** at every stage: source document, chunk ID, embedding version. Without them, failure mode and failure source are indistinguishable.
 

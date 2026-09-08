@@ -50,7 +50,7 @@ More complexity means higher operational costs. Based on research, the trade-off
 | **Chain**                       | Low           | Baseline                                           | Easy      |
 | **Router**                      | Low           | -85% (in some cases, by routing to cheaper models) | Easy      |
 | **Graph**                       | Moderate-High | +Linear                                            | Hard      |
-| **Agent / Multi-Agent Systems** | High (50s+)   | **3.7x+**                                          | Very Hard |
+| **Agent / Multi-Agent Systems** | High (50s+)   | **3.7×+**                                          | Very Hard |
 
 ---
 

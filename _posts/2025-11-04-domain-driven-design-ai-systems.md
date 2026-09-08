@@ -25,7 +25,7 @@ In multi-agent LLM systems, each agent — or agent group — should be a BC.
 
 ```mermaid
 flowchart LR
-    A["TechSupport BC<br/>(TechSupport Agent)"] <--> B["Billing BC<br/>(Billing Agent)"]
+    A["TechSupport BC<br/>(TechSupport Agent)"] <---> B["Billing BC<br/>(Billing Agent)"]
 ```
 
 The problem of "agent sprawl" is solved by aligning each agent with a specific Bounded Context. Production metrics from representative implementations show clear gains:

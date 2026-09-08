@@ -15,9 +15,7 @@ Major LLM providers implement token-level caching at infrastructure level. The m
 
 The constraint is positional. Cached content must be at the start of the messages array. One character difference breaks the cache.
 
-**Primary Target**: System Context
-
-Static instructions, few-shot examples, policy documents — anything that does not change between requests.
+The primary target is system context: static instructions, few-shot examples, policy documents — anything that does not change between requests.
 
 ```python
 from llm_client import LLMClient  # Abstract client interface
@@ -43,7 +41,7 @@ def query_with_cache(user_query: str) -> str:
     return response.content
 ```
 
-**Common Implementation Error**: Placing timestamps or request IDs at the top of messages. This invalidates the cache immediately. Variable metadata goes to headers or end of user message.
+A common implementation error is placing timestamps or request IDs at the top of messages. This invalidates the cache immediately. Variable metadata goes to headers or the end of the user message.
 
 **Savings**: 50–90% on static context. First request pays full cost. Subsequent requests with identical prefix hit cache.
 
@@ -109,9 +107,9 @@ def query_with_semantic_cache(query: str, llm_model_name: str = "your-llm-model"
     return response_text
 ```
 
-**Economics**: Embedding costs ~$0.0001 per query. LLM inference costs ~$0.01 per query. Break-even after 2–3 cache hits.
+Embedding costs ~$0.0001 per query. LLM inference costs ~$0.01 per query. Break-even after 2–3 cache hits.
 
-**Threshold Selection**: $\theta = 0.95$ is conservative. Lower values ($\theta = 0.90$) increase hit rate but risk semantic drift. For customer support or internal Q&A, hit rates of 30–50% are typical.
+$\theta = 0.95$ is a conservative threshold. Lower values ($\theta = 0.90$) increase hit rate but risk semantic drift. For customer support or internal Q&A, hit rates of 30–50% are typical.
 
 **Savings**: 10–50% depending on query patterns.
 
@@ -174,13 +172,11 @@ def compress_and_query(context: str, question: str, rate: float = 0.5) -> str:
     return response.content
 ```
 
-**Critical Parameter**: `force_tokens`
+The parameter that matters most is `force_tokens`. It prevents removal of structurally important tokens (newlines, punctuation). Without it, compression can merge sentences and break document boundaries, degrading retrieval context.
 
-This parameter prevents removal of structurally important tokens (newlines, punctuation). Without it, compression can merge sentences and break document boundaries, degrading retrieval context.
+Compression adds 100–300ms latency for 8K tokens. Prefill cost $O(N^2)$ dominates for $N > 500$. At compression rate $r = 0.5$ (50% reduction), net speedup is approximately $1.7\times$.
 
-**Performance Profile**: Compression adds 100–300ms latency for 8K tokens. But prefill cost $O(N^2)$ dominates for $N > 500$. At compression rate $r = 0.5$ (50% reduction), net speedup is approximately $1.7\times$.
-
-**Accuracy Trade-off**: At $r \leq 0.2$ (keep 20% of tokens), accuracy loss is minimal (within 2%) for QA tasks. Beyond $r = 0.1$ (keep 10%), grammatical coherence degrades. For code or JSON, damage occurs earlier.
+At $r \leq 0.2$ (keep 20% of tokens), accuracy loss is minimal (within 2%) for QA tasks. Beyond $r = 0.1$ (keep 10%), grammatical coherence degrades. For code or JSON, damage occurs earlier.
 
 **Savings**: 50–80% on long context.
 
@@ -237,23 +233,23 @@ In production RAG:
 
 ## Edge cases and limitations
 
-**API Cache Breaks Silently**
+### API cache breaks silently
 
 If prompt structure changes — reordering, adding metadata — cache misses occur without warning. Monitor hit rate. Drop below 20% indicates structural drift.
 
-**Semantic Cache False Positives**
+### Semantic cache false positives
 
 At $\theta = 0.90$, semantic drift becomes noticeable. For high-stakes applications (finance, medical), keep $\theta \geq 0.95$ or add manual validation for borderline cases.
 
-**Compression Destroys Structure**
+### Compression destroys structure
 
 Token pruning breaks syntax for code, JSON, and reasoning chains (CoT). LLMLingua-2's BERT-based classification helps, but for code-heavy prompts, use function-level compression instead of token-level. Use `force_tokens` parameter to preserve critical structural elements (newlines, brackets, punctuation).
 
-**Overhead Dominates Small Inputs**
+### Overhead dominates small inputs
 
 For $N < 500$, compression latency exceeds prefill savings. The crossover point depends on hardware, but general rule: compress only when input exceeds 1,000 tokens.
 
-**Embedding Model Drift**
+### Embedding model drift
 
 Semantic cache depends on embedding model. If you update from one embedding model to another, cache becomes invalid. This requires migration or cache flush.
 

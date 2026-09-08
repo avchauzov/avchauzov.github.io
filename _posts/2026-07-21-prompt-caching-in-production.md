@@ -4,7 +4,7 @@ description: "KV cache reuse can cut inference costs and latency substantially o
 date: 2026-07-21 00:00:00 +0000
 ---
 
-Prompt caching is one of the few inference optimizations that's easy to enable: through a configuration flag such as `enable_prefix_caching=True` in vLLM, automatically on OpenAI, or with a top-level `cache_control` on Anthropic and optional explicit breakpoints for finer control. Anthropic and OpenAI publish up to **90%** cost reduction and **80%** time-to-first-token improvement as ceiling numbers. What that looks like in practice is closer to Databricks' production batch-inference pipeline: a **2.5x** throughput increase and **3x** P50 latency reduction — achieved at a cache hit rate of only **30%**.
+Prompt caching is one of the few inference optimizations that's easy to enable: through a configuration flag such as `enable_prefix_caching=True` in vLLM, automatically on OpenAI, or with a top-level `cache_control` on Anthropic and optional explicit breakpoints for finer control. Anthropic and OpenAI publish up to **90%** cost reduction and **80%** time-to-first-token improvement as ceiling numbers. What that looks like in practice is closer to Databricks' production batch-inference pipeline: a **2.5×** throughput increase and **3×** p50 latency reduction — achieved at a cache hit rate of only **30%**.
 
 Yet production deployments often capture only a fraction of those ceiling numbers. The limiting factor is usually not the caching mechanism itself, but everything around it.
 
@@ -46,7 +46,7 @@ Agent workloads have a cost structure that differs from request-response pattern
 
 In an agentic loop, each LLM call receives the full conversation history to date. If each turn adds roughly `d` tokens, the total volume of tokens processed across a `T`-turn session is `d + 2d + 3d + ... + Td ≈ O(T²)` — quadratic in the number of turns, even though any single call is only linear in its current length.
 
-Caching reduces repeated prefill computation, but it does not eliminate the provider's accounting of cached-input tokens or the runtime cost of attending over a long context during decode. Under token-based API pricing, the cumulative cached-input volume still grows quadratically in this simplified model; it is merely charged at a lower per-token rate (sometimes as much as **10x** cheaper, depending on provider and model).
+Caching reduces repeated prefill computation, but it does not eliminate the provider's accounting of cached-input tokens or the runtime cost of attending over a long context during decode. Under token-based API pricing, the cumulative cached-input volume still grows quadratically in this simplified model; it is merely charged at a lower per-token rate (sometimes as much as **10×** cheaper, depending on provider and model).
 
 As a result, cached-input charges can eventually dominate costs that grow roughly linearly with the number of turns, such as a fixed amount of newly appended input and output per turn. The crossover depends on turn size, output length, model pricing, and the cache-read discount.
 
@@ -56,7 +56,7 @@ This is why aggressive context management — compaction, pruning, sub-agent iso
 
 ## What cache hit rate actually means in production
 
-A reported **30%** cache hit ratio produced the **2.5x** throughput gain Databricks observed. That is not a contradiction: the impact of a hit ratio depends on which prefixes are reused, how long they are, and how much of the workload's latency comes from prefill. The same numerical hit ratio can produce very different results across workloads.
+A reported **30%** cache hit ratio produced the **2.5×** throughput gain Databricks observed. That is not a contradiction: the impact of a hit ratio depends on which prefixes are reused, how long they are, and how much of the workload's latency comes from prefill. The same numerical hit ratio can produce very different results across workloads.
 
 Reusing a `4,000`-token prefix eliminates roughly as much repeated prefill work as reusing one hundred `40`-token prefixes. The payoff therefore depends not only on the aggregate hit ratio, but on whether the workload contains long, stable, frequently repeated prefixes.
 
