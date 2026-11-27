@@ -1,6 +1,6 @@
 ---
 title: "Our agents argued endlessly. Here's how a hybrid AI pattern tamed LLM chaos"
-description: "A deep dive into building a medical ranking PoC where pure LLM reasoning failed, and how a hybrid pattern combining LLM feature extraction with a deterministic rule engine achieved stable, auditable results."
+description: "A medical ranking PoC where pure LLM reasoning failed, and LLM features plus a deterministic rule engine made results stable and auditable."
 date: 2025-09-14 00:00:00 +0000
 ---
 
@@ -8,7 +8,9 @@ Building multi-agent systems for high-stakes domains has taught me a crucial les
 
 ## Why medical ranking is a high-stakes game
 
-The goal of our PoC was to rank medical drugs based on a variety of data sources. In a domain like medicine, the stakes are incredibly high. An unstable ranking that changes with each run is not just an inconvenience; it's a critical failure. A system that produces a "plausible-sounding but wrong" order of recommendations could have serious consequences. Therefore, our primary success criteria were not just accuracy, but also **stability, auditability, and predictability**. The final output had to be deterministic and its logic easily traceable.
+The goal of our PoC was to rank medical drugs based on a variety of data sources. In a domain like medicine, the stakes are incredibly high. An unstable ranking that changes with each run is not just an inconvenience; it's a critical failure.
+
+A system that produces a "plausible-sounding but wrong" order of recommendations could have serious consequences. Therefore, our primary success criteria were not just accuracy, but also **stability, auditability, and predictability**. The final output had to be deterministic and its logic easily traceable.
 
 ## The architecture: a structured multi-agent workflow
 
@@ -98,10 +100,12 @@ The pattern allows businesses to leverage the power of LLMs for what they do bes
 
 ## The guiding principle for high-stakes AI
 
-The "reasoning vs rules" debate is a false dichotomy. The reality is that robust AI systems require a thoughtful synthesis of both. For exploratory or creative tasks, a reasoning-first approach is often ideal. But for high-stakes, enterprise-grade applications demanding stability and auditability, the path to success is clear: start with a deterministic, formulaic framework. Grant autonomy and reasoning capabilities incrementally, always within the guardrails of a system you can trust and explain.
+The "reasoning vs rules" debate is a false dichotomy. The reality is that robust AI systems require a thoughtful synthesis of both.
+
+For exploratory or creative tasks, a reasoning-first approach is often ideal. But for high-stakes, enterprise-grade applications demanding stability and auditability, the path to success is clear: start with a deterministic, formulaic framework. Grant autonomy and reasoning capabilities incrementally, always within the guardrails of a system you can trust and explain.
 
 ---
 
 <p align="center">
-<i>For systems where trust is paramount, use LLMs for perception, not judgment. Allow them to fill the spreadsheet, but let a deterministic engine do the math.</i>
+<i>Where trust is paramount, use LLMs for perception, not judgment: let them fill the spreadsheet, and let a deterministic engine do the math.</i>
 </p>

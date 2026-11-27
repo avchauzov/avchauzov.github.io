@@ -68,5 +68,5 @@ Don't start with complexity. Evolve based on need.
 ---
 
 <p align="center">
-<i>Don't add an agent because it's trendy. Add one only when your Chain, Router, or Graph has failed repeatedly.</i>
+<i>Add an agent only when a Chain, Router, or Graph has failed repeatedly, not because agents are trendy.</i>
 </p>

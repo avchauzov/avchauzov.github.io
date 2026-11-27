@@ -184,5 +184,5 @@ This query shows how to apply conditional analysis: it evaluates correlation bet
 ---
 
 <p align="center">
-<i>System value exists only at the End-to-End level. Optimization without this context is effectively tuning parameters at random.</i>
+<i>System value exists only at the end-to-end level, so optimization without that context is tuning parameters at random.</i>
 </p>

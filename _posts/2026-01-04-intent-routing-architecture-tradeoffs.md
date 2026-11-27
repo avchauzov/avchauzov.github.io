@@ -1,6 +1,6 @@
 ---
 title: "Embeddings for intent classification: architecture trade-offs"
-description: "Practical guide to building intent classifiers with embeddings. When shallow classifiers beat fine-tuning, how to handle confidence thresholds, and what actually matters in production."
+description: "Intent classifiers on embeddings: when a shallow model beats fine-tuning, and how confidence thresholds behave in production."
 date: 2026-01-04 00:00:00 +0000
 ---
 

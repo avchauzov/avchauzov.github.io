@@ -1,6 +1,6 @@
 ---
 title: "Token optimization: three production patterns that reduce LLM costs by 70%"
-description: "API-level caching, semantic similarity-based caching, and dynamic compression with LLMLingua form a layered approach to token reduction. Each pattern targets different inefficiencies in the prompt processing pipeline."
+description: "API caching, semantic caching, and LLMLingua compression cut tokens at different points in the prompt pipeline."
 date: 2025-12-02 00:00:00 +0000
 math: true
 ---

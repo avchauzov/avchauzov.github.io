@@ -104,5 +104,5 @@ Measure success against the specific failures you're fixing:
 ---
 
 <p align="center">
-<i>The fundamental question: does your use case require connecting logically related but semantically distant facts? If yes, and if the indexing cost and architectural complexity are acceptable, GraphRAG delivers measurable improvements. If queries are satisfied by semantic similarity alone, embeddings remain the simpler, faster, cheaper solution.</i>
+<i>Use GraphRAG when a query must connect logically related but semantically distant facts and the indexing cost is acceptable, because that is when it delivers measurable improvements; when semantic similarity is enough, embeddings stay simpler, faster, and cheaper.</i>
 </p>

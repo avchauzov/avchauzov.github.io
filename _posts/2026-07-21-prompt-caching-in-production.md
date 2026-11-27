@@ -1,6 +1,6 @@
 ---
 title: "Prompt caching in production: where the savings disappear"
-description: "KV cache reuse can cut inference costs and latency substantially on paper. Most production deployments capture a fraction of that gap, and the reason is structural rather than a missing configuration flag."
+description: "KV-cache reuse looks cheap on paper. Most production systems capture little of it, for structural reasons rather than a missing flag."
 date: 2026-07-21 00:00:00 +0000
 ---
 
@@ -77,5 +77,5 @@ What to look for:
 ---
 
 <p align="center">
-<i>Prompt caching is infrastructure, not configuration. Enabling it is the easy part. The gains come from aligning prompt structure, routing strategy, cache topology, and session architecture around a single constraint: repeated tokens must reach a worker or cache tier capable of reusing an unchanged prefix.</i>
+<i>Prompt caching is infrastructure rather than a flag: the gains come from aligning prompt structure, routing, cache topology, and session architecture so repeated tokens reach a worker or cache tier that can reuse an unchanged prefix.</i>
 </p>

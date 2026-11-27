@@ -91,5 +91,5 @@ Three things that are easy to skip:
 ---
 
 <p align="center">
-<i>The 32-point accuracy gap between benchmark and production is not a model limitation. It is a write path that was never designed.</i>
+<i>The 32-point accuracy gap between benchmark and production is a write path that was never designed, not a model limitation.</i>
 </p>

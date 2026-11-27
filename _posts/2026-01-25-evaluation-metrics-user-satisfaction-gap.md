@@ -55,7 +55,5 @@ Success metrics must track trajectory cost: an agent taking 6 steps and 5 tool c
 ---
 
 <p align="center">
-<i>Evaluation is not about scoring outputs. It is about
-detecting when the model stops solving user problems — even if
-it still passes tests.</i>
+<i>Evaluation is not about scoring outputs, but about detecting when the model stops solving user problems — even if it still passes tests.</i>
 </p>

@@ -1,6 +1,6 @@
 ---
 title: "Jensen-Shannon divergence for meaningful clustering"
-description: "Silhouette score validates geometry, not meaning. Using Jensen-Shannon divergence to measure feature distribution divergence bridges the gap between mathematical separation and interpretability."
+description: "Silhouette score checks geometry, not meaning. Jensen-Shannon divergence shows what actually separates the clusters."
 date: 2025-11-22 00:00:00 +0000
 math: true
 ---
@@ -78,5 +78,5 @@ I use this metric in two distinct ways:
 ---
 
 <p align="center">
-<i>Interpretability is not exclusive to supervised ML/AI; it is equally vital in unsupervised learning. JSD bridges this gap by quantifying not just how far apart clusters are, but what characterizes them — turning abstract geometric blobs into meaningful, explainable segments.</i>
+<i>Interpretability matters in unsupervised learning too, and Jensen-Shannon divergence supplies it by showing not only how far apart clusters are, but what characterizes them.</i>
 </p>

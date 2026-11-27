@@ -1,6 +1,6 @@
 ---
 title: "Temporal for LLM pipelines: durable execution starter pack"
-description: "LLM agents often crash, losing state and expensive API work. Temporal provides durable execution for LLM pipelines: automatic state recovery, configurable retries, and long-running orchestration at the cost of determinism constraints and ops overhead."
+description: "Temporal gives LLM pipelines durable execution: state recovery, retries, and long-running orchestration, plus determinism and ops cost."
 date: 2025-11-10 00:00:00 +0000
 ---
 

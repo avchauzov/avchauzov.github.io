@@ -1,6 +1,6 @@
 ---
 title: "Hierarchical signal tuning: optimizing components before fusion"
-description: "Fusion algorithms like linear combination or RRF cannot fix poor input signals. Effective hybrid search requires a bottom-up optimization strategy: tuning field weights within BM25 and embedding strategies within dense components before attempting to merge them."
+description: "RRF and linear fusion cannot repair weak inputs. Tune BM25 field weights and dense embeddings before merging them."
 date: 2025-11-26 00:00:00 +0000
 math: true
 ---
@@ -84,5 +84,5 @@ Optimization must follow hierarchy: fields → components → fusion. This botto
 ---
 
 <p align="center">
-<i>Effective ensemble methods require effective base models. Optimize the parts before optimizing the whole.</i>
+<i>Optimize the parts before the whole, because an ensemble cannot outperform weak base models.</i>
 </p>

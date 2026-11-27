@@ -1,6 +1,6 @@
 ---
 title: "VLM pipeline debugging: lessons from visual monitoring"
-description: "Hard-won insights from building proof-of-concept VLM pipelines for visual monitoring, where hallucinations hide in plain sight, preprocessing decisions make or break everything, and the question is: can we forget classical computer vision?"
+description: "Lessons from VLM visual-monitoring pipelines: hallucinations hide in preprocessing, and classical computer vision still has to stay."
 date: 2025-09-09 00:00:00 +0000
 ---
 
@@ -39,5 +39,5 @@ This approach proves that VLMs are not a magical replacement for everything that
 ---
 
 <p align="center">
-<i>Every claim a VLM makes about what it sees must be traceable to specific visual evidence. If you can track the model's attention and see the relevant image regions, it provides a huge boost to the entire pipeline.</i>
+<i>Every claim a VLM makes about what it sees must be traceable to specific visual evidence, down to the image regions the model actually attended to.</i>
 </p>

@@ -1,11 +1,13 @@
 ---
 title: "Hybrid intent classification: compact-encoder-first routing for production systems"
-description: "Production chatbots route most requests through fast compact encoder classifiers, escalating to LLMs only on low-confidence queries. This hybrid architecture mitigates the latency and cost overheads of monolithic LLM solutions, achieving significant speed gains while preserving high classification accuracy."
+description: "Route routine chatbot intents through a compact encoder, escalate to an LLM only on low confidence, and keep accuracy while cutting latency and cost."
 date: 2025-11-19 00:00:00 +0000
 math: true
 ---
 
-Intent classification is a key component in conversational AI systems. For smooth user experience, production systems require very low latency, specifically under 100ms. Relying only on resource-intensive **LLMs** for every user query leads to high latency and high operational costs. Conversely, using only a small, monolithic distilled model risks lower accuracy, particularly for edge cases. A practical strategy is the **Hybrid Multi-Stage Routing** paradigm: compact, specialized models manage the high volume of routine requests, while the computational resources of LLMs are used only when necessary.
+Intent classification is a key component in conversational AI systems. For smooth user experience, production systems require very low latency, specifically under 100ms.
+
+Relying only on resource-intensive **LLMs** for every user query leads to high latency and high operational costs. Conversely, using only a small, monolithic distilled model risks lower accuracy, particularly for edge cases. A practical strategy is the **Hybrid Multi-Stage Routing** paradigm: compact, specialized models manage the high volume of routine requests, while the computational resources of LLMs are used only when necessary.
 
 ## How it works
 
@@ -56,5 +58,5 @@ Several implementation details matter for optimal performance.
 ---
 
 <p align="center">
-<i>The Hybrid Intent Classification pattern represents a standard production approach. It combines the speed and efficiency of specialized encoder-based models — often overlooked in the LLM era — with the reasoning capacity of LLMs, using each component only when necessary.</i>
+<i>Hybrid intent classification keeps specialized encoder models — often overlooked in the LLM era — on the fast path and calls an LLM only when necessary.</i>
 </p>

@@ -77,5 +77,5 @@ In controlled testing, scaling from 10k to 200k vectors caused search latency to
 ---
 
 <p align="center">
-<i>Decisions made at ingestion time set the ceiling for everything downstream. Retrieval cannot recover information that chunking destroyed, and generation cannot recover context that retrieval missed.</i>
+<i>Ingestion sets the ceiling for everything downstream: retrieval cannot recover what chunking destroyed, and generation cannot recover context that retrieval missed.</i>
 </p>

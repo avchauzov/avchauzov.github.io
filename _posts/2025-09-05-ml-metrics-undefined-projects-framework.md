@@ -1,6 +1,6 @@
 ---
 title: "Machine learning metrics for undefined projects: 3 critical mistakes"
-description: "When building ML solutions without established playbooks, the wrong approach to metrics and validation can derail projects before you prove they work. A pragmatic framework for research, baselines, and deployment constraints."
+description: "Wrong metrics derail ML projects that have no playbook. A framework for research, baselines, and deployment constraints."
 date: 2025-09-05 00:00:00 +0000
 ---
 
@@ -43,5 +43,5 @@ Before writing any training code:
 ---
 
 <p align="center">
-<i>In undefined projects, your job isn't to build the best model. It's to prove that the right solution exists, then build the simplest version that creates measurable value.</i>
+<i>In an undefined project, the job is to prove that the right solution exists, then build the simplest version that creates measurable value.</i>
 </p>

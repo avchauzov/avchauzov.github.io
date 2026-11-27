@@ -94,5 +94,5 @@ None of this requires new infrastructure to answer — trace the coordination pa
 ---
 
 <p align="center">
-<i>Reliable models don't make a reliable multi-agent system on their own. Coordination is a failure surface of its own, and treating it as glue code leaves its contracts, state transitions, and verification points implicit. Add the second agent once a single agent has actually hit a constraint that decomposition solves — not before.</i>
+<i>Add a second agent only after a single agent has hit a constraint that decomposition solves, and treat coordination as its own failure surface with explicit contracts, state transitions, and verification points.</i>
 </p>

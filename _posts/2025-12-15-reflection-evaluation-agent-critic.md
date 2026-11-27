@@ -1,6 +1,6 @@
 ---
 title: "Reflection vs evaluation: why the Agent-Critic pattern fails without separation of concerns"
-description: "Architectural separation of reflection (context generation) and evaluation (quality gating) prevents confirmation bias, premature stopping, and infinite loops in multi-agent research systems."
+description: "Separating reflection from evaluation stops confirmation bias, premature stopping, and infinite loops in research agents."
 date: 2025-12-15 00:00:00 +0000
 mermaid:
   enabled: true

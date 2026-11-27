@@ -1,6 +1,6 @@
 ---
 title: "Similarity metrics for embeddings"
-description: "Why almost always cosine and what actually works?"
+description: "Why cosine is the default similarity for embeddings, and which metric actually works instead."
 date: 2025-12-29 00:00:00 +0000
 ---
 

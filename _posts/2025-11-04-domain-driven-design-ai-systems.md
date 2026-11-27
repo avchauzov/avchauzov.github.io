@@ -1,6 +1,6 @@
 ---
 title: "Domain-driven design for AI systems: architectural patterns and production experience"
-description: "Exploring how domain-driven design principles (bounded contexts, anti-corruption layer, ubiquitous language, domain events) enable modularity, safety, and traceability in production AI and LLM systems."
+description: "How bounded contexts, anti-corruption layers, ubiquitous language, and domain events make production AI modular, safe, and traceable."
 date: 2025-11-04 00:00:00 +0000
 mermaid:
   enabled: true

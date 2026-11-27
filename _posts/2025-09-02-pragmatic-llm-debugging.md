@@ -8,7 +8,9 @@ Lately, I've been diving deep into prototyping and debugging LLM applications �
 
 ## Step 1: simplify and isolate
 
-When a system behaves unpredictably, my first reaction is to **disconnect everything non-essential**. Any "enhancing" but optional steps (like complex re-rankers or additional prompts) are temporarily removed. This helps isolate the core of the problem. If a task is too complex, I try swapping a giant model for something smaller and faster. It's surprising how often this not only speeds up iterations but also **improves stability** for a specific task.
+When a system behaves unpredictably, my first reaction is to **disconnect everything non-essential**. Any "enhancing" but optional steps (like complex re-rankers or additional prompts) are temporarily removed. This helps isolate the core of the problem.
+
+If a task is too complex, I try swapping a giant model for something smaller and faster. It's surprising how often this not only speeds up iterations but also **improves stability** for a specific task.
 
 ## Step 2: a granular breakdown
 
@@ -29,5 +31,5 @@ This pragmatic approach — from simplification to a detailed breakdown — help
 ---
 
 <p align="center">
-<i>Every decision the system makes must be explainable with human logic. If we can't explain why an agent chose a particular tool or why a RAG system gave a specific answer, then we don't understand the system.</i>
+<i>Every decision the system makes has to be explainable with human logic, including why an agent chose a tool or why a RAG system gave a specific answer.</i>
 </p>

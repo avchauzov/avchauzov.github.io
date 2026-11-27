@@ -1,6 +1,6 @@
 ---
 title: "The reranking trap: when cross-encoders make things worse"
-description: "Cross-encoders and LLM rerankers promise better retrieval precision, but the 200% latency penalty, diversity collapse, and production failures reveal when this expensive step becomes counterproductive."
+description: "Cross-encoders and LLM rerankers buy precision with a large latency penalty, diversity collapse, and production failures."
 date: 2025-10-27 00:00:00 +0000
 ---
 
@@ -29,7 +29,9 @@ This computational load restricts practical application to small candidate sets 
 
 **Diversity collapse happens by design**. Rerankers optimized exclusively for relevance systematically reduce result diversity in the top-`k` set.
 
-Cross-encoders and pointwise LLM scorers assign scalar relevance scores to individual query-document pairs. This makes systems sensitive to redundancy in candidate lists. Documents containing diverse but non-optimal facts get filtered out, even when they provide valuable alternative perspectives. If the top candidates include five documents expressing the same idea with slight variations, the reranker places them all at the top. A document with a different viewpoint gets suppressed.
+Cross-encoders and pointwise LLM scorers assign scalar relevance scores to individual query-document pairs. This makes systems sensitive to redundancy in candidate lists. Documents containing diverse but non-optimal facts get filtered out, even when they provide valuable alternative perspectives.
+
+If the top candidates include five documents expressing the same idea with slight variations, the reranker places them all at the top. A document with a different viewpoint gets suppressed.
 
 Clustering-based grouping strategies before reranking make things worse. K-Means clustering on BERT embeddings rewards redundancy rather than utility — semantically similar documents cluster together regardless of their complementary information value. For queries requiring comprehensive coverage, aggressive reranking that filters conflicting documents prevents LLM generators from accessing necessary information.
 
@@ -37,7 +39,9 @@ Clustering-based grouping strategies before reranking make things worse. K-Means
 
 **Reranking often provides no benefit**. I've noticed in deployed RAG systems that reranking frequently fails to improve metrics or actively degrades them.
 
-With strong bi-encoders, correct documents for basic fact-retrieval queries are often already first. Additional cross-encoder passes become redundant computational waste. **Garbage in, garbage out**. If the bi-encoder failed to include relevant information in the top-`k` candidates, the reranker has nothing meaningful to rank. It cannot **find** missed documents, only **re-sort** what it receives.
+With strong bi-encoders, correct documents for basic fact-retrieval queries are often already first. Additional cross-encoder passes become redundant computational waste.
+
+**Garbage in, garbage out**. If the bi-encoder failed to include relevant information in the top-`k` candidates, the reranker has nothing meaningful to rank. It cannot **find** missed documents, only **re-sort** what it receives.
 
 High-precision requirements reveal additional limitations. Academic search systems implementing citation-graph traversal expand candidate sets through reference networks, introducing substantial noise. LLM rerankers struggle to restore precision after this expansion — the noise-to-signal ratio becomes too high for effective filtering.
 
@@ -78,5 +82,5 @@ Effective deployment requires understanding when this expensive step provides me
 ---
 
 <p align="center">
-<i>If your bi-encoder already works well, don't add reranking. If you need precision gains and can afford the latency cost, measure first.</i>
+<i>If the bi-encoder already works, add reranking only when you need the precision and can afford the latency — and measure that first.</i>
 </p>

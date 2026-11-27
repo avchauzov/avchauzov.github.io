@@ -177,5 +177,5 @@ for token in new_tokens:
 ---
 
 <p align="center">
-<i>Tokenization determines the exchange rate between human text and computational resources. Efficient tokenizers reduce API costs 2–5× and preserve context capacity.</i>
+<i>Tokenization sets the exchange rate between human text and compute, so an efficient tokenizer cuts API cost by 2–5× and preserves context capacity.</i>
 </p>
