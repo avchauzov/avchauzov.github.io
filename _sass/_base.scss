@@ -1006,6 +1006,13 @@ html.transition *:after {
   transition-delay: 0 !important;
 }
 
+// Mermaid calls getBBox() while this class is on <html>. Animating SVG
+// transforms freezes a viewBox that clips the diagram.
+html.transition .mermaid,
+html.transition .mermaid * {
+  transition: none !important;
+}
+
 // Extra Markdown style (post Customization)
 .post {
   // Ensure proper padding for post content
