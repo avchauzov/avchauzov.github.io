@@ -2,6 +2,22 @@
 const ninja = document.querySelector('ninja-keys');
 
 ninja.data = [{
+        id: "post-blog-2026-feature-store-consistency-boundary",
+        title: "Feature store as a consistency boundary",
+        description: "A feature store makes the features it manages consistent, but not the full model input. Where training-serving consistency breaks, and how backfill and log-at-serving handle it.",
+        section: "Posts",
+        handler: () => {
+          window.location.href = "/blog/2026/feature-store-consistency-boundary/";
+        },
+      },{
+        id: "post-blog-2026-agent-memory-feedback-loops",
+        title: "Agent memory as a feedback loop: where self-improvement goes wrong",
+        description: "When each task writes lessons the next one reads, wrong lessons compound. Three failure modes, and what production ML already learned about gating, attribution, and rollback.",
+        section: "Posts",
+        handler: () => {
+          window.location.href = "/blog/2026/agent-memory-feedback-loops/";
+        },
+      },{
         id: "post-blog-2026-multi-agent-coordination-failures",
         title: "Multi-agent systems fail on coordination, not just capability",
         description: "Multi-agent LLM systems introduce failure modes that stronger base models alone don't solve. What coordination failures look like — and what to check before adding a second agent.",
@@ -12,7 +28,7 @@ ninja.data = [{
       },{
         id: "post-blog-2026-prompt-caching-in-production",
         title: "Prompt caching in production: where the savings disappear",
-        description: "KV cache reuse can cut inference costs and latency substantially on paper. Most production deployments capture a fraction of that gap, and the reason is structural rather than a missing configuration flag.",
+        description: "KV-cache reuse looks cheap on paper. Most production systems capture little of it, for structural reasons rather than a missing flag.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2026/prompt-caching-in-production/";
@@ -28,7 +44,7 @@ ninja.data = [{
       },{
         id: "post-blog-2026-context-engineering-production-patterns",
         title: "Context engineering as a production discipline",
-        description: "Failure modes, architectural patterns, and evidence from real systems.",
+        description: "Context failure modes, the architectural patterns that address them, and evidence from real systems.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2026/context-engineering-production-patterns/";
@@ -60,7 +76,7 @@ ninja.data = [{
       },{
         id: "post-blog-2026-intent-routing-architecture-tradeoffs",
         title: "Embeddings for intent classification: architecture trade-offs",
-        description: "Practical guide to building intent classifiers with embeddings. When shallow classifiers beat fine-tuning, how to handle confidence thresholds, and what actually matters in production.",
+        description: "Intent classifiers on embeddings: when a shallow model beats fine-tuning, and how confidence thresholds behave in production.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2026/intent-routing-architecture-tradeoffs/";
@@ -68,7 +84,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-similarity-metrics-embeddings",
         title: "Similarity metrics for embeddings",
-        description: "Why almost always cosine and what actually works?",
+        description: "Why cosine is the default similarity for embeddings, and which metric actually works instead.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/similarity-metrics-embeddings/";
@@ -92,7 +108,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-reflection-evaluation-agent-critic",
         title: "Reflection vs evaluation: why the Agent-Critic pattern fails without separation of concerns",
-        description: "Architectural separation of reflection (context generation) and evaluation (quality gating) prevents confirmation bias, premature stopping, and infinite loops in multi-agent research systems.",
+        description: "Separating reflection from evaluation stops confirmation bias, premature stopping, and infinite loops in research agents.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/reflection-evaluation-agent-critic/";
@@ -124,7 +140,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-token-optimization-layered-architecture",
         title: "Token optimization: three production patterns that reduce LLM costs by 70%",
-        description: "API-level caching, semantic similarity-based caching, and dynamic compression with LLMLingua form a layered approach to token reduction. Each pattern targets different inefficiencies in the prompt processing pipeline.",
+        description: "API caching, semantic caching, and LLMLingua compression cut tokens at different points in the prompt pipeline.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/token-optimization-layered-architecture/";
@@ -132,7 +148,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-hierarchical-signal-tuning-hybrid-search",
         title: "Hierarchical signal tuning: optimizing components before fusion",
-        description: "Fusion algorithms like linear combination or RRF cannot fix poor input signals. Effective hybrid search requires a bottom-up optimization strategy: tuning field weights within BM25 and embedding strategies within dense components before attempting to merge them.",
+        description: "RRF and linear fusion cannot repair weak inputs. Tune BM25 field weights and dense embeddings before merging them.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/hierarchical-signal-tuning-hybrid-search/";
@@ -140,7 +156,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-jensen-shannon-clustering-metric",
         title: "Jensen-Shannon divergence for meaningful clustering",
-        description: "Silhouette score validates geometry, not meaning. Using Jensen-Shannon divergence to measure feature distribution divergence bridges the gap between mathematical separation and interpretability.",
+        description: "Silhouette score checks geometry, not meaning. Jensen-Shannon divergence shows what actually separates the clusters.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/jensen-shannon-clustering-metric/";
@@ -148,7 +164,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-hybrid-intent-classification",
         title: "Hybrid intent classification: compact-encoder-first routing for production systems",
-        description: "Production chatbots route most requests through fast compact encoder classifiers, escalating to LLMs only on low-confidence queries. This hybrid architecture mitigates the latency and cost overheads of monolithic LLM solutions, achieving significant speed gains while preserving high classification accuracy.",
+        description: "Route routine chatbot intents through a compact encoder, escalate to an LLM only on low confidence, and keep accuracy while cutting latency and cost.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/hybrid-intent-classification/";
@@ -156,7 +172,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-few-shot-prompt-ordering-recency-bias",
         title: "Few-shot prompt ordering: the impact of example position",
-        description: "Investigating positional bias in few-shot prompting. While \"Lost in the Middle\" suggests boundary importance, the specific ordering of examples remains an important factor for performance stability.",
+        description: "Positional bias in few-shot prompts: example order still moves performance, even when boundary placement looks like the whole story.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/few-shot-prompt-ordering-recency-bias/";
@@ -164,7 +180,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-temporal-llm-pipelines-durable-execution",
         title: "Temporal for LLM pipelines: durable execution starter pack",
-        description: "LLM agents often crash, losing state and expensive API work. Temporal provides durable execution for LLM pipelines: automatic state recovery, configurable retries, and long-running orchestration at the cost of determinism constraints and ops overhead.",
+        description: "Temporal gives LLM pipelines durable execution: state recovery, retries, and long-running orchestration, plus determinism and ops cost.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/temporal-llm-pipelines-durable-execution/";
@@ -180,7 +196,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-domain-driven-design-ai-systems",
         title: "Domain-driven design for AI systems: architectural patterns and production experience",
-        description: "Exploring how domain-driven design principles (bounded contexts, anti-corruption layer, ubiquitous language, domain events) enable modularity, safety, and traceability in production AI and LLM systems.",
+        description: "How bounded contexts, anti-corruption layers, ubiquitous language, and domain events make production AI modular, safe, and traceable.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/domain-driven-design-ai-systems/";
@@ -196,7 +212,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-reranking-trap",
         title: "The reranking trap: when cross-encoders make things worse",
-        description: "Cross-encoders and LLM rerankers promise better retrieval precision, but the 200% latency penalty, diversity collapse, and production failures reveal when this expensive step becomes counterproductive.",
+        description: "Cross-encoders and LLM rerankers buy precision with a large latency penalty, diversity collapse, and production failures.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/reranking-trap/";
@@ -252,7 +268,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-vlm-context-bias-case-study",
         title: "Why VLMs ignore visual evidence (and how to fix it)",
-        description: "VLMs have a strong contextual bias, prioritizing logical conclusions over visual facts. We fixed this in a production case by explicitly telling the model to ignore what it thought it knew.",
+        description: "VLMs prefer a logical story over the visual facts. A production fix was to tell the model to ignore what it thought it knew.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/vlm-context-bias-case-study/";
@@ -260,7 +276,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-hybrid-ai-pattern-for-high-stakes-ranking",
         title: "Our agents argued endlessly. Here's how a hybrid AI pattern tamed LLM chaos",
-        description: "A deep dive into building a medical ranking PoC where pure LLM reasoning failed, and how a hybrid pattern combining LLM feature extraction with a deterministic rule engine achieved stable, auditable results.",
+        description: "A medical ranking PoC where pure LLM reasoning failed, and LLM features plus a deterministic rule engine made results stable and auditable.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/hybrid-ai-pattern-for-high-stakes-ranking/";
@@ -268,7 +284,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-vlm-pipeline-debugging-visual-monitoring-lessons",
         title: "VLM pipeline debugging: lessons from visual monitoring",
-        description: "Hard-won insights from building proof-of-concept VLM pipelines for visual monitoring, where hallucinations hide in plain sight, preprocessing decisions make or break everything, and the question is: can we forget classical computer vision?",
+        description: "Lessons from VLM visual-monitoring pipelines: hallucinations hide in preprocessing, and classical computer vision still has to stay.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/vlm-pipeline-debugging-visual-monitoring-lessons/";
@@ -276,7 +292,7 @@ ninja.data = [{
       },{
         id: "post-blog-2025-ml-metrics-undefined-projects-framework",
         title: "Machine learning metrics for undefined projects: 3 critical mistakes",
-        description: "When building ML solutions without established playbooks, the wrong approach to metrics and validation can derail projects before you prove they work. A pragmatic framework for research, baselines, and deployment constraints.",
+        description: "Wrong metrics derail ML projects that have no playbook. A framework for research, baselines, and deployment constraints.",
         section: "Posts",
         handler: () => {
           window.location.href = "/blog/2025/ml-metrics-undefined-projects-framework/";
