@@ -21,4 +21,33 @@ $(document).ready(function () {
       $(this).addClass("table-hover");
     }
   });
+
+  // Article tables only. A table that fits the prose column keeps its
+  // content width. A wider one scrolls inside the article grid.
+  const placeArticleTables = () => {
+    const grid = document.querySelector("article.post #markdown-content");
+    if (!grid) return;
+    const prose = grid.querySelector("p, ul, ol");
+    const proseWidth = prose ? prose.getBoundingClientRect().width : grid.clientWidth;
+    grid.querySelectorAll(":scope > table").forEach((table) => {
+      table.style.width = "max-content";
+      table.style.maxWidth = "none";
+      const natural = table.getBoundingClientRect().width;
+      table.style.width = "";
+      table.style.maxWidth = "";
+      if (natural > proseWidth + 1) {
+        const wrap = document.createElement("div");
+        wrap.className = "table-scroll";
+        table.before(wrap);
+        wrap.appendChild(table);
+      } else {
+        table.classList.add("table-compact");
+      }
+    });
+  };
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(placeArticleTables);
+  } else {
+    placeArticleTables();
+  }
 });

@@ -14,7 +14,7 @@ To understand GraphRAG, let's look at the baseline.
 
 **Baseline RAG** relies on **semantic similarity search**. Documents are chunked, embedded, and indexed. A query finds the top-k similar chunks for the LLM. This approach fails when a query's logic depends on connections between distant entities.
 
-**GraphRAG** works differently. During indexing, it uses LLMs to extract **entities** (like "people", "products") and their **relationships** (like "works_for", "bought") from the text to build a graph.
+**GraphRAG** works differently. During indexing, it uses LLMs to extract **entities** (like "people", "products") and their **relationships** (like `works_for`, `bought`) from the text to build a graph.
 
 At query time, it uses a hybrid approach:
 

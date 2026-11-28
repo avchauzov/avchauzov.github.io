@@ -124,6 +124,84 @@ let addMermaidZoom = (records, observer) => {
   observer.disconnect();
 };
 
+// Keep flowchart SVG at its intrinsic size. The article CSS scrolls it
+// when that size exceeds the viewport gutters.
+let mermaidOptions = (theme) => ({
+  startOnLoad: false,
+  theme: theme,
+  flowchart: { useMaxWidth: false },
+});
+
+// Declared top-level flowchart/graph direction from the Markdown source
+// kept in the unloaded sibling (see mermaid-setup.js / setMermaidTheme).
+let mermaidFlowDirection = (pre) => {
+  const backup = pre.previousElementSibling;
+  const code = backup && (backup.querySelector("code") || backup);
+  const source = ((code && code.textContent) || "").trim();
+  const match = source.match(/^\s*(?:flowchart|graph)\s+(TB|TD|BT|RL|LR)\b/im);
+  return match ? match[1].toUpperCase() : null;
+};
+
+// Reading start follows the declared direction, not node labels or geometry
+// heuristics. LR/RL: open at the corresponding edge when the SVG overflows.
+// TD/TB/BT: bring the top (or bottom) entry node into view via node boxes.
+let revealMermaidStart = () => {
+  document.querySelectorAll("pre.mermaid").forEach((pre) => {
+    const nodes = [...pre.querySelectorAll(".node")];
+    if (!nodes.length) return;
+    const dir = mermaidFlowDirection(pre);
+    const preBox = pre.getBoundingClientRect();
+    const overflows = pre.scrollWidth > pre.clientWidth + 1;
+
+    if (dir === "TD" || dir === "TB" || dir === "BT") {
+      const boxes = nodes.map((node) => node.getBoundingClientRect());
+      const edgeY =
+        dir === "BT" ? Math.max(...boxes.map((box) => box.bottom)) : Math.min(...boxes.map((box) => box.top));
+      const row = boxes.filter((box) =>
+        dir === "BT" ? box.bottom >= edgeY - 24 : box.top <= edgeY + 24,
+      );
+      const target = row.reduce((best, box) => (box.left < best.left ? box : best));
+      if (target.left >= preBox.left - 1 && target.right <= preBox.right + 1) return;
+      pre.scrollLeft += target.left + target.width / 2 - (preBox.left + preBox.width / 2);
+      return;
+    }
+
+    if (!overflows) return;
+    if (dir === "RL") {
+      pre.scrollLeft = pre.scrollWidth;
+      return;
+    }
+    // LR, or undeclared horizontal flowcharts used on this site.
+    pre.scrollLeft = 0;
+  });
+};
+
+let drawMermaid = (theme) => {
+  const run = () => {
+    mermaid.initialize(mermaidOptions(theme));
+    return Promise.resolve(mermaid.init(undefined, document.querySelectorAll(".mermaid"))).then(() => {
+      requestAnimationFrame(() => revealMermaidStart());
+    });
+  };
+  const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  return fonts.then(
+    () =>
+      new Promise((resolve) => {
+        let tries = 0;
+        const start = () => {
+          // getBBox() is wrong while the theme transition is running.
+          if (document.documentElement.classList.contains("transition") && tries < 20) {
+            tries += 1;
+            window.setTimeout(start, 50);
+            return;
+          }
+          resolve(run());
+        };
+        requestAnimationFrame(start);
+      }),
+  );
+};
+
 let setMermaidTheme = (theme) => {
   if (theme == "light") {
     // light theme name in mermaid is 'default'
@@ -139,15 +217,14 @@ let setMermaidTheme = (theme) => {
     elem.innerHTML = svgCode;
   });
 
-  mermaid.initialize({ theme: theme });
-  window.mermaid.init(undefined, document.querySelectorAll(".mermaid"));
-
-  const observable = document.querySelector(".mermaid svg");
-  if (observable !== null) {
-    var observer = new MutationObserver(addMermaidZoom);
-    const observerOptions = { childList: true };
-    observer.observe(observable, observerOptions);
-  }
+  drawMermaid(theme).then(() => {
+    const observable = document.querySelector(".mermaid svg");
+    if (observable !== null) {
+      var observer = new MutationObserver(addMermaidZoom);
+      const observerOptions = { childList: true };
+      observer.observe(observable, observerOptions);
+    }
+  });
 };
 
 let setDiff2htmlTheme = (theme) => {

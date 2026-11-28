@@ -1,5 +1,9 @@
 let mermaidTheme = determineComputedTheme();
 
+// Set this before Mermaid's own load handler. Otherwise it renders the
+// diagram with useMaxWidth still on and marks the node as processed.
+mermaid.initialize(mermaidOptions(mermaidTheme));
+
 /* Create mermaid diagram as another node and hide the code block, appending the mermaid node after it
     this is done to enable retrieving the code again when changing theme between light/dark */
 document.addEventListener("readystatechange", () => {
@@ -16,7 +20,7 @@ document.addEventListener("readystatechange", () => {
       backup.after(mermaid);
     });
 
-    mermaid.initialize({ theme: mermaidTheme });
+    drawMermaid(mermaidTheme);
 
     /* Zoomable mermaid diagrams */
     if (typeof d3 !== "undefined") {

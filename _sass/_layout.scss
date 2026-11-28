@@ -132,6 +132,11 @@ article.post {
       overflow-x: auto;
     }
 
+    pre.mermaid {
+      font-size: 1rem;
+      line-height: normal;
+    }
+
     img {
       width: 100%;
       max-width: 100%;
@@ -152,9 +157,34 @@ article.post {
       > .code-display-wrapper,
       > pre,
       > table,
+      > .table-scroll,
       > .table-responsive,
       > .mermaid {
         grid-column: 1 / -1;
+        min-width: 0;
+      }
+
+      > table.table-compact {
+        grid-column: 2;
+        justify-self: start;
+        width: max-content;
+        max-width: 100%;
+      }
+
+      > .table-scroll {
+        overflow-x: auto;
+
+        > table {
+          width: max-content;
+          max-width: 100%;
+        }
+      }
+
+      > pre.mermaid {
+        justify-self: center;
+        width: max-content;
+        max-width: calc(100vw - 4rem);
+        overflow-x: auto;
       }
     }
   }

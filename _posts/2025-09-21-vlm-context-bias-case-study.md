@@ -4,8 +4,6 @@ description: "VLMs prefer a logical story over the visual facts. A production fi
 date: 2025-09-21 00:00:00 +0000
 ---
 
-## TL;DR
-
 Vision-Language Models (VLMs) suffer from a powerful contextual bias. They prefer to make "logical" inferences based on the overall scene rather than analyzing specific visual evidence. We found a simple fix: explicitly instruct the model to ignore the context.
 
 ## The problem

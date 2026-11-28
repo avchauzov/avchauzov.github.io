@@ -138,4 +138,6 @@ Treat the feature store as a contract surface and audit what crosses it:
 
 ---
 
-*A feature store can make the features it manages consistent, but whatever reaches the model by another path still needs guarantees of its own.*
+<p align="center">
+<i>A feature store can make the features it manages consistent, but whatever reaches the model by another path still needs guarantees of its own.</i>
+</p>

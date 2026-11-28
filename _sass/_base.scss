@@ -43,6 +43,15 @@ table {
   }
 }
 
+article.post .post-content table {
+  th,
+  td {
+    padding: 0.5rem 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+    vertical-align: top;
+  }
+}
+
 a,
 table.table a {
   color: var(--global-theme-color);
@@ -988,6 +997,12 @@ pre {
     margin-bottom: 0;
     padding: 0;
   }
+}
+
+pre.mermaid {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
 }
 
 code {
