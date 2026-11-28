@@ -23,7 +23,7 @@ Zero results typically occur with **post-filtering** (global kNN then filter) or
 Performance degradation is non-linear. Worst case: filter matches **1–10%** of data.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["< 1% matches<br/>Brute-force"] --> B["1–10% matches<br/>Disconnected HNSW"]
     B --> C["> 10% matches<br/>Connected HNSW"]
 ```

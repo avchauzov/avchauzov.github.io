@@ -45,18 +45,16 @@ To avoid wasted engineering effort, evaluation should work **backwards** from th
 
 ```mermaid
 flowchart TD
-    A(["Satisfaction < 4.0"]) --> B{"Task success low?"}
-    B -->|Yes| H1[Hypothesis: intent routing]
-    B -->|No| C{"Answer quality low?"}
-    C -->|Yes| H2[Hypothesis: context or hallucination]
-    C -->|No| D{"Latency or cost high?"}
-    D -->|Yes| H3[Hypothesis: retrieval or model size]
-    H1 --> I1[Inspect intent classifier]
-    H2 --> I2[Check recall vs LLM adherence]
-    H3 --> I3[Profile vector search]
-    I1 --> O[Optimize component]
-    I2 --> O
-    I3 --> O
+    A(["Satisfaction < 4.0"]) --> B{"Task success<br/>low?"}
+    B -->|No| C{"Answer quality<br/>low?"}
+    C -->|No| D{"Latency or<br/>cost high?"}
+    B -->|Yes| H1["Intent routing:<br/>inspect classifier"]
+    C -->|Yes| H2["Context or<br/>hallucination:<br/>check recall vs<br/>LLM adherence"]
+    D -->|Yes| H3["Retrieval or<br/>model size:<br/>profile vector<br/>search"]
+    H1 ~~~ H2 ~~~ H3
+    H1 --> O[Optimize component]
+    H2 --> O
+    H3 --> O
     O --> RE([Re-evaluate E2E])
 ```
 

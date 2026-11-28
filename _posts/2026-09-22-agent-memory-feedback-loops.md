@@ -17,7 +17,7 @@ The mechanism behind this is simple: after each task, the agent distills its tra
 Recommender systems ran into a similar problem years ago as **degenerate feedback loops**: a model trained on interactions its own predictions produced amplifies popularity bias and narrows what users get to see. Self-updating agent memory builds a similar loop on purpose — only tighter, and without the retraining job, checkpoint evaluation, or champion/challenger that production ML put around it.
 
 ```mermaid
-flowchart LR
+flowchart TD
     T["Task"] --> R["Retrieve<br/>memories"]
     R --> A["Act"]
     A --> O["Outcome<br/>(reward, feedback)"]

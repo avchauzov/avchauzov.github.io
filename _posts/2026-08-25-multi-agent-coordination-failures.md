@@ -23,7 +23,7 @@ A related runtime-architecture proposal draws a complementary boundary at the po
 The diagram is that contract: a stochastic proposer emits an action, a deterministic verifier accepts or rejects it, and only an accepted action becomes a durable write.
 
 ```mermaid
-flowchart LR
+flowchart TD
     P["Proposer<br/>LLM, stochastic"] -->|Propose| V["Verifier<br/>Deterministic check"]
     V -->|Accept| C["Commit<br/>Durable write"]
     V -->|Reject| P

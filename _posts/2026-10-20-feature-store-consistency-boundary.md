@@ -30,17 +30,19 @@ A feature store is usually described by its components: a registry, an offline s
 The diagram shows that boundary. Features computed from registered definitions flow through both stores. Request context — session metadata, app logs, client-side fields — often reaches the model and the training pipeline through separate paths that never touch the registry.
 
 ```mermaid
-flowchart LR
-    SRC(["Raw events / CDC"]) --> OFF
+flowchart TD
+    SRC(["Raw events<br/>/ CDC"]) --> OFF
     SRC --> ON
     subgraph B["Consistency boundary"]
         R["Registry<br/>definitions"] -.-> OFF[("Offline store<br/>event history")]
         R -.-> ON[("Online store<br/>latest state")]
     end
-    ON --> M["Model / LLM"]
-    OFF --> T["Training set assembly"]
-    APP(["Request context<br/>session, app logs"]) --> M
+    ON --> M["Model<br/>/ LLM"]
+    OFF --> T["Training set<br/>assembly"]
+    APP(["Request<br/>context"]) --> M
     APP --> T
+    SRC ~~~ R
+    APP ~~~ R
 ```
 
 Uber's skew sat exactly on the request-context path. Online, the serving layer received language codes like `en` while the model had learned `en-US`. Offline, training data was assembled from app logs, Hive tables, and click logs, and one pipeline started emitting `jp_JA` where serving saw `jp-JA`. The mismatch did not require a broken feature definition — only inputs that reached training and serving through different paths.

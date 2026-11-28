@@ -207,7 +207,7 @@ This system uses three **Bounded Contexts** to form a resilient pipeline:
 The data flow is decoupled using **Domain Events**:
 
 ```mermaid
-flowchart LR
+flowchart TD
     A([User request]) --> B[TriageAgent]
     B -->|Publishes| C["TicketClassified<br/>domain event"]
     C -->|Subscribes| D[BillingAgent]

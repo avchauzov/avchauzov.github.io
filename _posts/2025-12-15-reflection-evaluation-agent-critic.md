@@ -32,12 +32,10 @@ The root cause of failure is using the same criteria to steer the process and to
 Here, the Reflector and Evaluator are effectively the same entity or share the same goal. The agent stops as soon as it finds "good enough" information, prone to confirmation bias.
 
 ```mermaid
-flowchart LR
+flowchart TD
     Q([Query]) --> SR[Search and read]
-    subgraph Loop
-        SR --> D{"Is quality high?"}
-        D -->|Not good enough| SR
-    end
+    SR --> D{"Is quality<br/>high?"}
+    D -->|Not good enough| SR
     D -->|Looks good| F([Final answer])
 ```
 
@@ -46,20 +44,13 @@ flowchart LR
 Here, the **Reflector** acts as an architect ensuring the structure is built, while the **Evaluator** acts as a separate quality gate. The agent stops only when the **structure** is complete. Quality is checked only afterwards.
 
 ```mermaid
-flowchart LR
+flowchart TD
     Q([Query]) --> SR[Search and read]
-
-    subgraph Iterate
-        SR --> R[Reflector]
-        R --> C{"Structure complete?"}
-        C -->|No| SR
-    end
-
-    subgraph Evaluate
-        C -->|Yes| E[Evaluator]
-        E --> G{"Quality sufficient?"}
-    end
-
+    SR --> R[Reflector]
+    R --> C{"Structure<br/>complete?"}
+    C -->|Yes| E[Evaluator]
+    E --> G{"Quality<br/>sufficient?"}
+    C -->|No| SR
     G -->|No| SR
     G -->|Yes| F([Final answer])
 ```
