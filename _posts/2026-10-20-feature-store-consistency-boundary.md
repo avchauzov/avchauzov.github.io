@@ -31,18 +31,17 @@ The diagram shows that boundary. Features computed from registered definitions f
 
 ```mermaid
 flowchart TD
-    SRC(["Raw events<br/>/ CDC"]) --> OFF
-    SRC --> ON
+    SRC(["Raw events / CDC"]) --> B
     subgraph B["Consistency boundary"]
         R["Registry<br/>definitions"] -.-> OFF[("Offline store<br/>event history")]
         R -.-> ON[("Online store<br/>latest state")]
     end
-    ON --> M["Model<br/>/ LLM"]
     OFF --> T["Training set<br/>assembly"]
-    APP(["Request<br/>context"]) --> M
-    APP --> T
+    ON --> M["Model / LLM"]
+    APP(["Request<br/>context"]) --> T
+    APP --> M
     SRC ~~~ R
-    APP ~~~ R
+    OFF ~~~ APP
 ```
 
 Uber's skew sat exactly on the request-context path. Online, the serving layer received language codes like `en` while the model had learned `en-US`. Offline, training data was assembled from app logs, Hive tables, and click logs, and one pipeline started emitting `jp_JA` where serving saw `jp-JA`. The mismatch did not require a broken feature definition — only inputs that reached training and serving through different paths.

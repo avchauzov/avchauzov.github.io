@@ -124,11 +124,12 @@ let addMermaidZoom = (records, observer) => {
   observer.disconnect();
 };
 
-// Keep flowchart SVG at its intrinsic size. fitMermaid shrinks it slightly
-// or lets the article CSS scroll it when it is wider than the column.
+// Site theme "light" / "dark" -> monochrome Mermaid theme. Keep flowchart
+// SVG at its intrinsic size. fitMermaid shrinks it slightly or lets the
+// article CSS scroll it when it is wider than the column.
 let mermaidOptions = (theme) => ({
   startOnLoad: false,
-  theme: theme,
+  theme: theme === "dark" ? "dark" : "neutral",
   flowchart: { useMaxWidth: false },
 });
 
@@ -213,12 +214,6 @@ let drawMermaid = (theme) => {
 };
 
 let setMermaidTheme = (theme) => {
-  if (theme == "light") {
-    // light theme name in mermaid is 'default'
-    // https://mermaid.js.org/config/theming.html#available-themes
-    theme = "default";
-  }
-
   /* Re-render the SVG, based on https://github.com/cotes2020/jekyll-theme-chirpy/blob/master/_includes/mermaid.html */
   document.querySelectorAll(".mermaid").forEach((elem) => {
     // Get the code block content from previous element, since it is the mermaid code itself as defined in Markdown, but it is hidden
