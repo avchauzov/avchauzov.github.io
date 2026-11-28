@@ -50,6 +50,13 @@ article.post .post-content table {
     border-bottom: 1px solid var(--global-divider-color);
     vertical-align: top;
   }
+
+  // Cells pad only on the right; drop it on the last column so the visible
+  // table is symmetric when centered.
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
 }
 
 a,

@@ -21,6 +21,7 @@ document.addEventListener("readystatechange", () => {
     });
 
     drawMermaid(mermaidTheme);
+    window.addEventListener("resize", fitMermaid);
 
     /* Zoomable mermaid diagrams */
     if (typeof d3 !== "undefined") {

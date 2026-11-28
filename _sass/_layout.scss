@@ -66,6 +66,18 @@ body.sticky-bottom-footer {
 * 70ch is resolved on this shared article font-size, not per heading.
 *****************************************************************************/
 
+// Edge shadows show that a block scrolls sideways; each fades out once that
+// end is reached. Needs a transparent content background.
+@mixin scroll-shadows {
+  background:
+    linear-gradient(to right, var(--global-bg-color) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--global-bg-color) 30%, transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--global-text-color) 22%, transparent), transparent) left / 0.75rem 100% no-repeat
+      scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--global-text-color) 22%, transparent), transparent) right / 0.75rem 100%
+      no-repeat scroll;
+}
+
 article.post {
   font-size: 16px;
   line-height: 1.6;
@@ -137,9 +149,16 @@ article.post {
       line-height: normal;
     }
 
+    // Natural size, capped at the column, centered. No upscaling of small images.
     img {
-      width: 100%;
+      display: block;
       max-width: 100%;
+      height: auto;
+      margin-inline: auto;
+    }
+
+    figcaption {
+      text-align: center;
     }
 
     #markdown-content {
@@ -166,25 +185,36 @@ article.post {
 
       > table.table-compact {
         grid-column: 2;
-        justify-self: start;
+        justify-self: center;
         width: max-content;
         max-width: 100%;
       }
 
       > .table-scroll {
         overflow-x: auto;
+        @include scroll-shadows;
 
+        // On phones the 36rem floor keeps text columns from collapsing into
+        // tall, narrow cells; on desktop the wrapper is wider, so 100% wins.
         > table {
           width: max-content;
-          max-width: 100%;
+          max-width: max(100%, 36rem);
+          margin-inline: auto;
         }
       }
 
+      // Same wide track as code. fitMermaid (theme.js) toggles .mermaid-fit.
       > pre.mermaid {
         justify-self: center;
         width: max-content;
-        max-width: calc(100vw - 4rem);
+        max-width: 100%;
         overflow-x: auto;
+        @include scroll-shadows;
+
+        &.mermaid-fit svg {
+          max-width: 100%;
+          height: auto;
+        }
       }
     }
   }

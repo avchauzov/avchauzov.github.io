@@ -124,8 +124,8 @@ let addMermaidZoom = (records, observer) => {
   observer.disconnect();
 };
 
-// Keep flowchart SVG at its intrinsic size. The article CSS scrolls it
-// when that size exceeds the viewport gutters.
+// Keep flowchart SVG at its intrinsic size. fitMermaid shrinks it slightly
+// or lets the article CSS scroll it when it is wider than the column.
 let mermaidOptions = (theme) => ({
   startOnLoad: false,
   theme: theme,
@@ -173,10 +173,23 @@ let revealMermaidStart = () => {
   });
 };
 
+// Up to 1.3x wider than the column, shrink to fit (labels stay >= ~12px).
+// Wider diagrams keep their size and scroll.
+let fitMermaid = () => {
+  document.querySelectorAll("pre.mermaid").forEach((pre) => {
+    const svg = pre.querySelector("svg");
+    if (!svg) return;
+    const natural = parseFloat(svg.getAttribute("width"));
+    const column = pre.parentElement.clientWidth;
+    pre.classList.toggle("mermaid-fit", natural > column + 1 && natural <= column * 1.3);
+  });
+};
+
 let drawMermaid = (theme) => {
   const run = () => {
     mermaid.initialize(mermaidOptions(theme));
     return Promise.resolve(mermaid.init(undefined, document.querySelectorAll(".mermaid"))).then(() => {
+      fitMermaid();
       requestAnimationFrame(() => revealMermaidStart());
     });
   };

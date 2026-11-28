@@ -23,7 +23,7 @@ The problem isn't a lack of validation; it is validating in a vacuum. Component 
 AI pipelines are probabilistic chains.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A([User query]) -->|100%| B["Embedding model<br/>95% accuracy"]
     B -->|95% flow| C["Retrieval<br/>90% recall"]
     C -->|85.5% flow| D["Reranker<br/>92% precision"]
