@@ -155,11 +155,8 @@ let revealMermaidStart = () => {
 
     if (dir === "TD" || dir === "TB" || dir === "BT") {
       const boxes = nodes.map((node) => node.getBoundingClientRect());
-      const edgeY =
-        dir === "BT" ? Math.max(...boxes.map((box) => box.bottom)) : Math.min(...boxes.map((box) => box.top));
-      const row = boxes.filter((box) =>
-        dir === "BT" ? box.bottom >= edgeY - 24 : box.top <= edgeY + 24,
-      );
+      const edgeY = dir === "BT" ? Math.max(...boxes.map((box) => box.bottom)) : Math.min(...boxes.map((box) => box.top));
+      const row = boxes.filter((box) => (dir === "BT" ? box.bottom >= edgeY - 24 : box.top <= edgeY + 24));
       const target = row.reduce((best, box) => (box.left < best.left ? box : best));
       if (target.left >= preBox.left - 1 && target.right <= preBox.right + 1) return;
       pre.scrollLeft += target.left + target.width / 2 - (preBox.left + preBox.width / 2);
@@ -198,7 +195,7 @@ let drawMermaid = (theme) => {
           resolve(run());
         };
         requestAnimationFrame(start);
-      }),
+      })
   );
 };
 
