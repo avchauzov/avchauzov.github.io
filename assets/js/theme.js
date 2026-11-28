@@ -110,26 +110,16 @@ let setGiscusTheme = (theme) => {
   });
 };
 
-let addMermaidZoom = (records, observer) => {
-  var svgs = d3.selectAll(".mermaid svg");
-  svgs.each(function () {
-    var svg = d3.select(this);
-    svg.html("<g>" + svg.html() + "</g>");
-    var inner = svg.select("g");
-    var zoom = d3.zoom().on("zoom", function (event) {
-      inner.attr("transform", event.transform);
-    });
-    svg.call(zoom);
-  });
-  observer.disconnect();
-};
-
-// Site theme "light" / "dark" -> monochrome Mermaid theme. Keep flowchart
-// SVG at its intrinsic size. fitMermaid shrinks it slightly or lets the
-// article CSS scroll it when it is wider than the column.
+// Site theme "light" / "dark" -> monochrome Mermaid theme. ELK is Mermaid
+// 12's layout; classic keeps the flat neutral/dark look. Flowchart SVG stays
+// at its intrinsic size. fitMermaid shrinks it slightly or lets the article
+// CSS scroll it when it is wider than the column.
 let mermaidOptions = (theme) => ({
   startOnLoad: false,
   theme: theme === "dark" ? "dark" : "neutral",
+  look: "classic",
+  layout: "elk",
+  fontFamily: "Roboto, sans-serif",
   flowchart: { useMaxWidth: false },
 });
 
@@ -189,7 +179,7 @@ let fitMermaid = () => {
 let drawMermaid = (theme) => {
   const run = () => {
     mermaid.initialize(mermaidOptions(theme));
-    return Promise.resolve(mermaid.init(undefined, document.querySelectorAll(".mermaid"))).then(() => {
+    return mermaid.run({ nodes: document.querySelectorAll(".mermaid") }).then(() => {
       fitMermaid();
       requestAnimationFrame(() => revealMermaidStart());
     });
@@ -222,14 +212,7 @@ let setMermaidTheme = (theme) => {
     elem.innerHTML = svgCode;
   });
 
-  drawMermaid(theme).then(() => {
-    const observable = document.querySelector(".mermaid svg");
-    if (observable !== null) {
-      var observer = new MutationObserver(addMermaidZoom);
-      const observerOptions = { childList: true };
-      observer.observe(observable, observerOptions);
-    }
-  });
+  drawMermaid(theme);
 };
 
 let setDiff2htmlTheme = (theme) => {
