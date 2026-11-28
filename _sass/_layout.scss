@@ -194,13 +194,28 @@ article.post {
         overflow-x: auto;
         @include scroll-shadows;
 
-        // On phones the 36rem floor keeps text columns from collapsing into
-        // tall, narrow cells; on desktop the wrapper is wider, so 100% wins.
+        // Natural width. The wrapper scrolls when that is wider than the
+        // extended track, so columns are not wrapped to fit.
         > table {
           width: max-content;
-          max-width: max(100%, 36rem);
           margin-inline: auto;
         }
+      }
+
+      // A standalone image or figure uses the wide track at its intrinsic
+      // size. The cap is the track, not an upscale.
+      > p:has(> img:only-child),
+      > p:has(> a:only-child > img:only-child),
+      > figure:not(.highlight) {
+        grid-column: 1 / -1;
+      }
+
+      > p:has(> img:only-child) img,
+      > p:has(> a:only-child > img:only-child) img,
+      > figure:not(.highlight) img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
       }
 
       // Same wide track as code. fitMermaid (theme.js) toggles .mermaid-fit.
